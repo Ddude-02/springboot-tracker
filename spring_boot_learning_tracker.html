@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Boot Learning Tracker</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#182033;--muted:#647087;--line:#e1e6ef;--accent:#6658d3;--accent2:#e9e6ff;--green:#16865b;--amber:#a96500;--red:#b64b4b;--shadow:0 8px 28px #1c2b4a0d}
+[data-theme="dark"]{--bg:#101522;--panel:#192235;--text:#edf1fa;--muted:#a6b1c5;--line:#303c52;--accent:#a99cff;--accent2:#302b52;--green:#5bd4a1;--amber:#ffc36b;--red:#ff9292;--shadow:0 8px 28px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 60px}.hero{padding:28px;border-radius:22px;background:linear-gradient(135deg,#29205f,#6557cf 65%,#8c7de5);color:white;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(27px,4vw,40px);margin:0 0 8px}.hero p{margin:0;color:#e7e4ff;max-width:760px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit}button:hover{border-color:var(--accent)}.hero button{background:#ffffff20;border-color:#ffffff55;color:white}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.panel,.section{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:16px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:13px}
+.progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.progress>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s}
+.panel{padding:20px;margin:16px 0}.panel h2,.section h2{margin:0 0 10px;font-size:20px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.focus{padding:15px;border:1px solid var(--line);border-radius:13px}.focus h3{margin:0 0 7px;font-size:16px}.focus p{margin:0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:30px;margin-left:6px;vertical-align:middle}.high{background:#dff5e9;color:#12633f}.med{background:#fff0d7;color:#805000}.low{background:#fbe5e5;color:#963c3c}[data-theme=dark] .high{background:#183c31;color:#8de3b9}[data-theme=dark] .med{background:#49351c;color:#ffd18a}[data-theme=dark] .low{background:#48282c;color:#ffaaaa}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.toolbar input,.toolbar select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}.toolbar input{flex:1;min-width:190px}
+.section{margin:14px 0;overflow:hidden}.section>summary{list-style:none;cursor:pointer}.section>summary::-webkit-details-marker{display:none}.section-head{padding:16px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line)}.section-head h2{margin:0}.section-head small{color:var(--muted)}.section-head:after{content:"⌄";font-size:18px;color:var(--muted);margin-left:8px}.section[open]>.section-head:after{content:"⌃"}.extra-topics{margin:12px 14px 16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.extra-topics summary{cursor:pointer;padding:12px 14px;font-weight:700;background:var(--bg);list-style:none}.extra-topics summary::-webkit-details-marker{display:none}.extra-topics summary:after{content:"＋";float:right;color:var(--muted)}.extra-topics[open] summary:after{content:"−"}.extra-body{padding:8px 14px}.extra-body label{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}.extra-body label:last-child{border:0}.extra-body input{margin-top:5px;accent-color:var(--accent)}
+.video{padding:13px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:start}.video:last-child{border-bottom:0}.video input{width:18px;height:18px;accent-color:var(--accent);margin-top:4px}.video.done .vtitle{text-decoration:line-through;color:var(--muted)}.vtitle{font-weight:600}.note{font-size:13px;color:var(--muted);margin-top:3px}.priority{white-space:nowrap;font-size:11px;font-weight:700;border-radius:20px;padding:4px 8px}.priority.Focus{background:#dff5e9;color:#12633f}.priority.Skim{background:#fff0d7;color:#805000}.priority.Optional{background:#eee;color:#555}
+.callout{border-left:4px solid var(--accent);padding:12px 15px;background:var(--accent2);border-radius:0 10px 10px 0;margin:12px 0}
+ul{padding-left:22px}.checklist label{display:flex;gap:9px;margin:9px 0;align-items:flex-start}.checklist input{margin-top:5px;accent-color:var(--accent)}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:25px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.video{grid-template-columns:24px minmax(0,1fr)}.priority{grid-column:2;justify-self:start}.wrap{padding:14px 10px 40px}.hero{padding:22px}}
+@media print{.actions,.toolbar,button{display:none!important}body{background:white;color:black}.panel,.section,.stat{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="top"><div><h1>Spring Boot Learning Tracker</h1><p>A practical roadmap for your playlist, with missing skills placed inside the relevant sections. Tick items as you complete them; progress is saved in this browser.</p></div><div class="actions"><button id="themeBtn">☾ Dark mode</button><button onclick="window.print()">Print roadmap</button></div></div>
+  </header>
+  <div class="stats">
+    <div class="stat"><strong id="doneCount">0</strong><span>Playlist videos completed</span></div>
+    <div class="stat"><strong id="totalCount">0</strong><span>Playlist videos tracked</span></div>
+    <div class="stat"><strong id="percent">0%</strong><span>Playlist progress</span><div class="progress"><i id="bar"></i></div></div>
+    <div class="stat"><strong id="extraCount">0/0</strong><span>Additional skills completed</span></div>
+  </div>
+  <section class="panel">
+    <h2>How to use this tracker</h2>
+    <ul class="muted">
+      <li><b>Focus</b> = learn properly and code along. <b>Skim</b> = understand the idea, then move on.</li>
+      <li>Tick a video only after you can explain the concept and reproduce the important code without blindly copying.</li>
+      <li>For each major topic, build a small feature or project. Watching alone is not completion.</li>
+      <li>Progress is saved in this browser's local storage. It normally survives closing/reopening the browser, but can be lost if you clear site data, browser storage, or use private browsing / another browser or device.</li>
+    </ul>
+    <div class="callout"><b>Important:</b> This page saves data locally; it does not sync to the cloud. Export a backup occasionally using the button below.</div>
+    <div class="actions"><button id="exportBtn">Export backup</button><button id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json" hidden><button id="resetBtn">Reset all progress</button></div>
+  </section>
+  <section class="panel">
+    <h2>Recommended focus allocation</h2>
+    <p class="muted">Suggested share of your total learning time, including coding and revision—not a percentage of playlist runtime.</p>
+    <div class="grid">
+      <div class="focus"><h3>Java prerequisites — 10%</h3><p>OOP, interfaces, collections, generics, exceptions, lambdas, streams, JDBC, SQL and Maven.</p></div>
+      <div class="focus"><h3>Spring Core — 15%</h3><p>IoC, DI, beans, ApplicationContext, configuration, component scanning, scopes and lifecycle.</p></div>
+      <div class="focus"><h3>Spring Boot fundamentals — 10%</h3><p>Auto-configuration, starters, project setup, configuration properties, profiles and logging.</p></div>
+      <div class="focus"><h3>Spring Data JPA / Hibernate — 20%</h3><p>Entities, repositories, relationships, queries, transactions, pagination, fetch types and N+1.</p></div>
+      <div class="focus"><h3>Spring MVC / REST — 20%</h3><p>Controllers, DTOs, HTTP, validation, exception handling, API design and REST clients.</p></div>
+      <div class="focus"><h3>Spring Security — 15%</h3><p>Authentication, authorization, password hashing, filters, JWT, roles and method security.</p></div>
+      <div class="focus"><h3>Testing / production / projects — 10%</h3><p>JUnit, Mockito, integration tests, Docker, migrations, deployment, monitoring and documentation.</p></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Before starting Spring: prerequisite checklist</h2>
+    <p class="muted">If these are shaky, spend time here first. You do not need to be an expert.</p>
+    <div id="prereqs" class="checklist"></div>
+  </section>
+  <section class="panel">
+    <h2>Playlist tracker</h2>
+    <p class="muted">Expand or collapse each section. Open its “Additional topics” subsection to track important skills missing from the videos.</p>
+    <div class="toolbar"><input id="search" type="search" placeholder="Search videos or concepts…"><select id="priorityFilter"><option value="all">All priorities</option><option>Focus</option><option>Skim</option></select><select id="sectionFilter"><option value="all">All sections</option></select><button id="clearSearch">Clear</button></div>
+    <div id="playlist"></div>
+  </section>
+  <section class="panel">
+    <h2>Projects that prove you can use Spring Boot</h2>
+    <div id="projects" class="checklist"></div>
+    <div class="callout"><b>Suggested capstone:</b> Build a Student Management REST API with CRUD, DTOs, validation, global exception handling, PostgreSQL/MySQL, JPA relationships, pagination, Spring Security and JWT, tests, Swagger/OpenAPI and Docker.</div>
+  </section>
+  <section class="panel">
+    <h2>What to skip or keep low priority</h2>
+    <ul>
+      <li><b>Don't deeply study XML configuration and XML setter injection</b> (sessions 7–9 and XML autowiring in 12–13). Understand the concept; modern projects mostly use Java/annotation configuration.</li>
+      <li><b>Don't use field injection as your coding habit</b> (18–19, 22). Understand it, but prefer constructor injection for required dependencies.</li>
+      <li><b>Don't spend much time on Spring Data JDBC</b> (31–32) if your goal is typical JPA-based backend development. Know the distinction.</li>
+      <li><b>Don't memorize every HTTP status/header or XML payload detail</b> (64, 76–80). Learn the common cases and move on.</li>
+      <li><b>RestTemplate is legacy for new synchronous client code.</b> Learn the playlist concept, then practice Spring's RestClient or WebClient as appropriate for your Spring version and use case.</li>
+      <li><b>Don't rely on ddl-auto=update in production.</b> Learn schema migration tools such as Flyway or Liquibase.</li>
+      <li><b>Don't treat JWT as the whole of security.</b> Learn password hashing, authorization, CSRF/CORS, filter chain, method security, token expiry and safe key handling.</li>
+      <li>Duplicate/follow-up videos are not automatically useless: skim them for a new example, but don't rewatch repeated explanations unless you need them.</li>
+    </ul>
+  </section>
+  <footer>Local-only tracker • Your progress is stored in this browser, not uploaded anywhere.</footer>
+</div>
+<script>
+const groups = [{"name": "Spring foundations", "items": [{"title": "Session 01 — Overview & Importance of Frameworks", "priority": "Focus", "note": "Understand why frameworks reduce boilerplate and provide structure."}, {"title": "Session 02 — Overview of Spring & Spring Boot", "priority": "Focus", "note": "Understand Spring vs Spring Boot and what Boot adds."}, {"title": "Session 03 — Spring Framework Modules", "priority": "Skim", "note": "Know the major modules: Core, AOP, Data Access, Web, Security; don't memorize every module."}, {"title": "Session 04 — Dependency Injection & Inversion of Control", "priority": "Focus", "note": "Core concept. Be able to explain IoC, DI, loose coupling and testability."}, {"title": "Session 05 — First Spring Project Setup & Examples", "priority": "Focus", "note": "Build and run a small project yourself."}, {"title": "Session 06 — Spring Beans & Container", "priority": "Focus", "note": "Understand bean creation, ApplicationContext and dependency management."}, {"title": "Session 07 — Setter Injection with XML", "priority": "Skim", "note": "Learn the idea; XML configuration is mostly legacy."}, {"title": "Session 08 — Setter Injection with Different Data Types", "priority": "Skim", "note": "Understand setter injection once; don't spend time memorizing XML syntax."}, {"title": "Session 09 — Setter Injection with Reference Types", "priority": "Skim", "note": "Understand object-to-object injection; prefer annotation/Java config in modern projects."}, {"title": "Session 10 — Constructor Injection", "priority": "Focus", "note": "Important; constructor injection is generally preferred for required dependencies."}, {"title": "Session 11 — Constructor Injection FAQ", "priority": "Skim", "note": "Concentrate on why constructor injection helps immutability and testing."}, {"title": "Session 12 — Bean Autowiring Modes", "priority": "Skim", "note": "Know by-type/by-name concepts; legacy XML autowire modes are low priority."}, {"title": "Session 13 — Bean Autowiring Modes / FAQ", "priority": "Skim", "note": "Avoid memorizing XML autowiring modes."}, {"title": "Session 14 — Maven Build Tool & Dependencies", "priority": "Focus", "note": "Learn pom.xml, dependency scopes, plugins, lifecycle and dependency management."}, {"title": "Session 15 — Spring Annotations & Bean Configuration", "priority": "Focus", "note": "Understand annotation-based configuration."}, {"title": "Session 16 — @Configuration, @ComponentScan, @Bean, @Component", "priority": "Focus", "note": "Know when to use @Component vs @Bean and how scanning works."}, {"title": "Session 17 — Real Scenarios for Bean Annotations", "priority": "Focus", "note": "Practice choosing @Bean and component scanning in real code."}, {"title": "Session 18 — Field Injection & @Autowired", "priority": "Skim", "note": "Know how it works, but don't adopt field injection as your default."}, {"title": "Session 19 — @Autowired, @Qualifier & @Primary", "priority": "Focus", "note": "Understand resolving multiple implementations; use constructor injection."}, {"title": "Session 20 — Spring vs Spring Boot & Creating Boot Apps", "priority": "Focus", "note": "Understand auto-configuration and create a Boot project."}]}, {"name": "Spring Boot essentials", "items": [{"title": "Session 21 — Boot Structure & Starters", "priority": "Focus", "note": "Understand starters, main class, auto-configuration and embedded server."}, {"title": "Session 22 — Beans in Spring Boot / Field Injection", "priority": "Focus", "note": "Reinforce bean registration and injection; write constructor-injected code."}, {"title": "Session 23 — Setter vs Constructor Injection", "priority": "Focus", "note": "Know when each is appropriate; constructor for required dependencies."}, {"title": "Session 24 — DI with Interfaces & Implementations", "priority": "Focus", "note": "Very useful for service/repository design and loose coupling."}, {"title": "Session 25 — @Value for Primitive & String Values", "priority": "Focus", "note": "Learn externalized configuration basics."}, {"title": "Session 26 — @Value, @PropertySource & External Properties", "priority": "Focus", "note": "Also learn type-safe @ConfigurationProperties, which is preferable for grouped settings."}, {"title": "Session 27 — Bean Scopes", "priority": "Focus", "note": "Know singleton and prototype; understand request/session scopes at a high level."}, {"title": "Session 28 — Bean Lifecycle / @PostConstruct / @PreDestroy", "priority": "Skim", "note": "Understand lifecycle hooks; don't over-focus on annotation details."}, {"title": "Session 29 — Application Runners", "priority": "Skim", "note": "Know CommandLineRunner and ApplicationRunner use cases."}, {"title": "Session 30 — Application Runners (follow-up)", "priority": "Skim", "note": "Treat as continuation/revision; implement one runner."}]}, {"name": "Database & JPA", "items": [{"title": "Session 31 — Spring Data JDBC Setup", "priority": "Skim", "note": "Useful contrast with JPA; focus on JDBC only if your work requires it."}, {"title": "Session 32 — Spring Data JDBC Setup (follow-up)", "priority": "Skim", "note": "Don't spend as much time here as on JPA/Hibernate."}, {"title": "Session 33 — JPA, ORM & JPA Features", "priority": "Focus", "note": "Understand ORM, JPA specification vs Hibernate implementation."}, {"title": "Session 34 — JPA Setup, Entity & Repository", "priority": "Focus", "note": "Create entity, repository and database configuration yourself."}, {"title": "Session 35 — JPA CRUD Workflow", "priority": "Focus", "note": "Essential: persist, retrieve, update and delete records."}, {"title": "Session 36 — JPA CRUD Workflow (follow-up)", "priority": "Focus", "note": "Practice the full workflow without copying."}, {"title": "Session 37 — Derived findBy Methods", "priority": "Focus", "note": "Learn query derivation and naming conventions."}, {"title": "Session 38 — deleteBy Methods & Transactions", "priority": "Focus", "note": "Understand transaction boundaries and @Transactional."}, {"title": "Session 39 — Insert / Update with save()", "priority": "Focus", "note": "Understand entity state and save semantics; test insert and update."}, {"title": "Session 40 — DDL AUTO & Table Generation", "priority": "Skim", "note": "Know create/update/validate/none; avoid relying on update in production. Learn Flyway or Liquibase."}, {"title": "Session 41 — JpaRepository vs CrudRepository, Sorting & Pagination", "priority": "Focus", "note": "Important repository interfaces, Pageable, Page and Sort."}, {"title": "Session 42 — Sorting & Pagination (follow-up)", "priority": "Skim", "note": "Likely overlaps; focus on implementing pageable endpoints."}, {"title": "Session 43 — Native SQL & JPQL Queries", "priority": "Focus", "note": "Learn when to use JPQL vs native SQL and parameter binding."}, {"title": "Session 44 — Native SQL DML, Named Parameters & @Modifying", "priority": "Focus", "note": "Understand modifying queries and transaction requirements."}, {"title": "Session 45 — JPQL Indexed & Named Parameters", "priority": "Focus", "note": "Practice custom queries and safe parameter binding."}, {"title": "Session 46 — @GeneratedValue Strategies", "priority": "Focus", "note": "Know identity, sequence and auto strategies at a practical level."}, {"title": "Session 47 — @GeneratedValue Strategies (follow-up)", "priority": "Skim", "note": "Consolidate; avoid memorizing provider-specific behavior."}, {"title": "Session 48 — Entity Relationships & Mapping Types", "priority": "Focus", "note": "Master one-to-one, one-to-many, many-to-one and many-to-many."}, {"title": "Session 49 — Relationships & Cascading", "priority": "Focus", "note": "Understand cascade types, fetch types and ownership."}, {"title": "Session 50 — Entity Relationship Mapping (follow-up)", "priority": "Focus", "note": "Practice mapping entities with a real domain model."}, {"title": "Session 51 — Entity Relationship Mapping (follow-up)", "priority": "Skim", "note": "Consolidate mappings; watch for lazy loading and N+1 issues."}]}, {"name": "Web & REST", "items": [{"title": "Session 52 — Spring MVC Introduction", "priority": "Focus", "note": "Understand MVC and request processing."}, {"title": "Session 53 — MVC Architecture", "priority": "Focus", "note": "Know DispatcherServlet, controller, model and view."}, {"title": "Session 54 — First Web App: Request & Response", "priority": "Focus", "note": "Build a basic MVC endpoint."}, {"title": "Session 55 — First Web App: Request & Response Part 2", "priority": "Skim", "note": "Follow the practical continuation."}, {"title": "Session 56 — Monolithic Web App CRUD", "priority": "Focus", "note": "Understand layered CRUD flow: controller, service, repository."}, {"title": "Session 57 — Registration & Stereotype Annotations", "priority": "Focus", "note": "Know @Controller, @Service, @Repository and separation of concerns."}, {"title": "Session 58 — Login, Front Controller & Workflow", "priority": "Skim", "note": "Understand flow, but learn security properly in the Security section."}, {"title": "Session 59 — REST Services Introduction", "priority": "Focus", "note": "Learn REST constraints, resources, HTTP methods and statelessness."}, {"title": "Session 60 — @RestController vs @Controller & DevTools", "priority": "Focus", "note": "Understand REST controllers and development workflow."}, {"title": "Session 61 — REST Clients & JSON", "priority": "Focus", "note": "Understand JSON request/response and client-server communication."}, {"title": "Session 62 — @RequestMapping & URI Paths", "priority": "Focus", "note": "Learn mappings and HTTP method-specific annotations."}, {"title": "Session 63 — @RequestBody, @ResponseBody & Jackson", "priority": "Focus", "note": "Essential JSON serialization/deserialization."}, {"title": "Session 64 — Message Converters", "priority": "Skim", "note": "Understand what converters do; avoid deep internals initially."}, {"title": "Session 65 — produces & consumes", "priority": "Focus", "note": "Learn content negotiation and media types."}, {"title": "Session 66 — DTOs & JSON CRUD", "priority": "Focus", "note": "Very important: use request/response DTOs instead of exposing entities."}, {"title": "Session 67 — JSON Arrays & CRUD", "priority": "Focus", "note": "Practice collection endpoints and response shapes."}, {"title": "Session 68 — JSON Arrays & Objects", "priority": "Focus", "note": "Consolidate JSON API design."}, {"title": "Session 69 — React Integration", "priority": "Skim", "note": "Useful only if you plan to connect a React frontend; CORS concepts matter."}, {"title": "Session 70 — Request Validation & @Valid", "priority": "Focus", "note": "Essential; add Bean Validation constraints and handle validation errors."}, {"title": "Session 71 — GET & Path Variables", "priority": "Focus", "note": "Know @PathVariable and resource-oriented URL design."}, {"title": "Session 72 — CRUD, Path Variables & Query Parameters", "priority": "Focus", "note": "Practice filtering, IDs and pagination parameters."}, {"title": "Session 73 — Path Variables vs Query Parameters", "priority": "Focus", "note": "Know when identifiers belong in paths vs filters/options in query strings."}, {"title": "Session 74 — HTTP Status Codes", "priority": "Focus", "note": "Know common 2xx, 4xx and 5xx responses; 1xx/3xx are lower priority."}, {"title": "Session 75 — ResponseEntity & Status Codes", "priority": "Focus", "note": "Use ResponseEntity appropriately and return meaningful status codes."}, {"title": "Session 76 — HTTP Request & Response Headers Part 1", "priority": "Skim", "note": "Learn common headers, content type, authorization and caching basics."}, {"title": "Session 77 — HTTP Headers Part 2", "priority": "Skim", "note": "Focus on headers you actually use; don't memorize the entire catalog."}, {"title": "Session 78a — Consuming REST APIs with RestTemplate", "priority": "Skim", "note": "Know the legacy RestTemplate approach; learn WebClient or modern RestClient too."}, {"title": "Session 78b — RestTemplate & HttpEntity", "priority": "Skim", "note": "Understand request/response wrapping; don't make RestTemplate your default for new work."}, {"title": "Session 79 — RestTemplate with FakeStore API", "priority": "Skim", "note": "Good practice exercise; implement the same use case with RestClient/WebClient later."}, {"title": "Session 80 — XML Payloads & Data Formats", "priority": "Skim", "note": "JSON is the priority for most REST projects; know XML support exists."}, {"title": "Session 81 — Exception Handling with ControllerAdvice", "priority": "Focus", "note": "Essential: centralized exception handling and consistent error responses."}, {"title": "Session 82 — Exception Handling (follow-up)", "priority": "Focus", "note": "Implement custom exceptions and a global error handler."}]}, {"name": "Spring Boot operations", "items": [{"title": "Session 83 — Spring Boot Actuator", "priority": "Focus", "note": "Learn health, info, metrics and secure management endpoints."}, {"title": "Session 84 — YAML vs Properties & Configuration Files", "priority": "Focus", "note": "Learn profiles and external configuration; bootstrap.yml is mainly legacy/cloud-context specific."}, {"title": "Session 85 — Spring Boot Profiles Part 1", "priority": "Focus", "note": "Use dev/test/prod configuration safely."}, {"title": "Session 86 — @Profile Part 2", "priority": "Focus", "note": "Understand conditional beans and environment-specific configuration."}, {"title": "Session 87 — Logging, SLF4J & Log Levels", "priority": "Focus", "note": "Use structured, useful logs; never log passwords or tokens."}, {"title": "Session 88 — Customizing Log Levels", "priority": "Skim", "note": "Know configuration and log levels; practice troubleshooting."}]}, {"name": "Spring Security", "items": [{"title": "Session 89 — Spring Security Introduction", "priority": "Focus", "note": "Understand filter chain, authentication vs authorization and security defaults."}, {"title": "Session 90 — JWT Authentication Part 1", "priority": "Focus", "note": "Understand token structure, signing, expiry and authentication flow."}, {"title": "Session 91 — JWT Authentication Part 2", "priority": "Focus", "note": "Implement authentication and token validation."}, {"title": "Session 92 — JWT Authentication Part 3", "priority": "Focus", "note": "Understand filters, SecurityContext and stateless configuration."}, {"title": "Session 93 — JWT Authentication Part 4", "priority": "Focus", "note": "Practice roles/authorities and protected endpoints."}, {"title": "Session 94 — JWT Authentication Part 5", "priority": "Focus", "note": "Complete the implementation; add refresh/revocation strategy concepts and test it."}]}, {"name": "Extra", "items": [{"title": "Java Application Debugging", "priority": "Focus", "note": "Learn breakpoints, stepping, watches and reading stack traces; useful throughout development."}]}];
+const prereqItems = [
+"Java OOP: classes, objects, encapsulation, inheritance and polymorphism",
+"Interfaces, abstract classes and composition",
+"Collections, generics and equals/hashCode",
+"Exception handling and writing custom exceptions",
+"Lambdas, streams and Optional basics",
+"SQL: joins, keys, constraints, indexes and transactions",
+"JDBC: Connection, PreparedStatement, ResultSet and CRUD",
+"Maven: pom.xml, dependencies and build lifecycle",
+"HTTP basics: request/response, methods, status codes and JSON",
+"Git basics: commit, branch, merge and .gitignore"
+];
+const extraItems = {
+ "Spring foundations": [
+  ["AOP basics", "Understand cross-cutting concerns, proxies and common uses such as logging and transactions."],
+  ["ApplicationContext vs BeanFactory", "Know the container responsibilities and dependency lifecycle."],
+  ["Spring events", "Learn ApplicationEvent and event listeners at a basic level."],
+  ["Profiles and conditional configuration", "Understand @Profile and conditional bean registration."]
+ ],
+ "Spring Boot essentials": [
+  ["Auto-configuration internals", "Understand conditional configuration, @SpringBootApplication and how starters bring dependencies."],
+  ["@ConfigurationProperties", "Use type-safe configuration binding, validation and configuration metadata."],
+  ["Environment variables and secrets", "Externalize configuration; never commit passwords, API keys or JWT secrets."],
+  ["Spring Boot version compatibility", "Use a supported Spring Boot / Java version and learn the matching documentation."],
+  ["Application startup and graceful shutdown", "Understand startup hooks, readiness and graceful shutdown basics."]
+ ],
+ "Database & JPA": [
+  ["Hibernate persistence context", "Understand managed, detached and transient entity states; dirty checking."],
+  ["Lazy vs eager loading and N+1", "Use fetch joins/entity graphs appropriately and inspect generated SQL."],
+  ["Indexes and query performance", "Learn database indexes, explain plans and avoiding unnecessary queries."],
+  ["Transaction propagation and isolation", "Understand propagation, isolation, rollback rules and transaction boundaries."],
+  ["Optimistic and pessimistic locking", "Know how to handle concurrent updates and lost-update problems."],
+  ["Database migrations", "Use Flyway or Liquibase; don't rely on ddl-auto=update in production."],
+  ["Auditing and entity validation", "Learn created/updated timestamps, auditing annotations and persistence constraints."]
+ ],
+ "Web & REST": [
+  ["REST API design conventions", "Resource naming, idempotency, filtering, pagination, sorting and API versioning."],
+  ["Advanced validation", "Custom Bean Validation constraints and consistent validation error responses."],
+  ["Consistent API error format", "Use structured error bodies / Problem Details and correlation IDs."],
+  ["OpenAPI / Swagger", "Document endpoints, schemas, authentication and example responses."],
+  ["CORS and browser clients", "Understand same-origin policy and configure allowed origins deliberately."],
+  ["Modern REST clients", "Learn RestClient for synchronous calls and WebClient for reactive/non-blocking use cases."],
+  ["File upload and download", "Handle multipart requests, size limits, content types and safe file storage."],
+  ["Caching basics", "Understand HTTP caching and Spring Cache where appropriate."]
+ ],
+ "Spring Boot operations": [
+  ["Testing with JUnit 5 and Mockito", "Write unit tests for service logic and mock external dependencies."],
+  ["Spring Boot test slices", "Learn @WebMvcTest, @DataJpaTest, @SpringBootTest and MockMvc."],
+  ["Integration testing with Testcontainers", "Test against a real database/container rather than relying only on mocks."],
+  ["Observability and metrics", "Micrometer, tracing, structured logs, health checks and correlation IDs."],
+  ["Docker and deployment", "Containerize the app, configure environments and deploy it."],
+  ["CI/CD basics", "Build, test and package automatically with a pipeline."],
+  ["Production configuration", "HTTPS, external secrets, graceful shutdown, health probes and safe error handling."]
+ ],
+ "Spring Security": [
+  ["Password hashing", "Use PasswordEncoder / BCrypt; never store plain-text passwords."],
+  ["Authorization and method security", "Configure roles/authorities and @PreAuthorize where suitable."],
+  ["SecurityFilterChain and SecurityContext", "Understand request filters, authentication flow and stateless security."],
+  ["CSRF, CORS and session security", "Know when CSRF protection matters and how browser-based clients differ from APIs."],
+  ["JWT lifecycle and safe storage", "Validate signature, issuer, audience and expiry; plan refresh/revocation and key rotation."],
+  ["OAuth2 and OpenID Connect basics", "Understand delegated login and when to use an identity provider instead of custom auth."],
+  ["Security testing", "Test authenticated, unauthenticated and forbidden requests, including role restrictions."]
+ ],
+ "Extra": [
+  ["Git and GitHub workflow", "Branches, commits, pull requests, .gitignore and resolving simple conflicts."],
+  ["Clean architecture and SOLID", "Keep controller, service and persistence responsibilities separated."],
+  ["API security and code quality review", "Avoid leaking entities/secrets, validate inputs and review dependencies."]
+ ]
+};
+const projectItems = [
+"Project 1: Build a basic CRUD REST API with controller, service and repository layers",
+"Project 2: Add DTOs, validation, global exception handling and meaningful HTTP status codes",
+"Project 3: Connect a relational database; model relationships and implement pagination/sorting",
+"Project 4: Secure endpoints with Spring Security, password hashing, roles and JWT",
+"Project 5: Add unit/integration tests and API documentation",
+"Project 6: Dockerize the application and deploy it with environment-based configuration"
+];
+const key='springBootTracker_v1';
+let state={done:{},extras:{},prereqs:{},projects:{},theme:'light'};
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved)state={...state,...saved}}catch(e){}
+const allVideos=groups.flatMap(g=>g.items);
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){alert('Could not save in browser storage. Export a backup and check browser storage settings.')}}
+function checkboxList(container,items,kind){$(container).innerHTML=items.map((item,i)=>{const title=Array.isArray(item)?item[0]:item;const desc=Array.isArray(item)?item[1]:'';const checked=!!state[kind][i];return `<label><input type="checkbox" data-kind="${kind}" data-index="${i}" ${checked?'checked':''}><span><b>${title}</b>${desc?`<br><span class="muted">${desc}</span>`:''}</span></label>`}).join('')}
+function renderPlaylist(){
+ const q=$('search').value.toLowerCase(),pf=$('priorityFilter').value,sf=$('sectionFilter').value;
+ $('playlist').innerHTML=groups.filter(g=>sf==='all'||g.name===sf).map((g,gi)=>{
+  const idx=groups.indexOf(g);const items=g.items.map((v,vi)=>({...v,id:`${idx}-${vi}`})).filter(v=>(pf==='all'||v.priority===pf)&&(`${v.title} ${v.note} ${g.name}`.toLowerCase().includes(q)));
+  const extras=extraItems[g.name]||[];
+  const extraHtml=extras.length?`<details class="extra-topics"><summary>Additional topics to learn (${extras.filter((_,i)=>state.extras[`${idx}-${i}`]).length}/${extras.length} completed) — missing from playlist</summary><div class="extra-body">${extras.map((item,i)=>`<label><input type="checkbox" data-kind="extras" data-index="${idx}-${i}" ${state.extras[`${idx}-${i}`]?'checked':''}><span><b>${item[0]}</b><br><span class="muted">${item[1]}</span></span></label>`).join('')}</div></details>`:'';
+  if(!items.length&&!extras.length)return '';
+  const done=items.filter(v=>state.done[v.id]).length;
+  return `<details class="section" open><summary class="section-head"><h2>${g.name}</h2><small>${done}/${items.length} videos complete</small></summary>${items.map(v=>`<div class="video ${state.done[v.id]?'done':''}"><input type="checkbox" data-video="${v.id}" aria-label="Complete ${v.title}" ${state.done[v.id]?'checked':''}><div><div class="vtitle">${v.title}</div><div class="note">${v.note}</div></div><span class="priority ${v.priority}">${v.priority}</span></div>`).join('')}${extraHtml}</details>`;
+ }).join('')||'<p class="muted">No matching videos or extra topics.</p>';
+}
+function updateStats(){
+ const done=allVideos.filter((v)=>false).length; // completion counted by stable IDs below
+ const total=allVideos.length,completed=Object.values(state.done).filter(Boolean).length;
+ const pct=total?Math.round(completed/total*100):0;
+ $('doneCount').textContent=completed;$('totalCount').textContent=total;$('percent').textContent=pct+'%';$('bar').style.width=pct+'%';
+ const extraTotal=Object.values(extraItems).reduce((n,a)=>n+a.length,0);const ex=Object.values(extraItems).flat().filter((_,i)=>false).length;let extraDone=0;Object.entries(extraItems).forEach(([name,items])=>{const gi=groups.findIndex(g=>g.name===name);items.forEach((_,i)=>{if(state.extras[`${gi}-${i}`])extraDone++})});const pr=prereqItems.filter((_,i)=>state.prereqs[i]).length,po=projectItems.filter((_,i)=>state.projects[i]).length;
+ $('extraCount').textContent=extraDone+'/'+extraTotal;
+ $('doneCount').title=`Prerequisites: ${pr}/${prereqItems.length}; projects: ${po}/${projectItems.length}`;
+}
+function init(){
+ $('totalCount').textContent=allVideos.length;
+ const sel=$('sectionFilter');groups.forEach(g=>{const o=document.createElement('option');o.value=g.name;o.textContent=g.name;sel.appendChild(o)});
+ checkboxList('prereqs',prereqItems,'prereqs');checkboxList('projects',projectItems,'projects');
+ $('themeBtn').textContent=state.theme==='dark'?'☀ Light mode':'☾ Dark mode';document.documentElement.dataset.theme=state.theme;
+ renderPlaylist();updateStats();
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.video){state.done[t.dataset.video]=t.checked;save();renderPlaylist();updateStats()}
+ if(t.dataset.kind){state[t.dataset.kind][t.dataset.index]=t.checked;save();updateStats()}
+});
+['search','priorityFilter','sectionFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderPlaylist));
+$('clearSearch').onclick=()=>{$('search').value='';$('priorityFilter').value='all';$('sectionFilter').value='all';renderPlaylist()};
+$('themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;$('themeBtn').textContent=state.theme==='dark'?'☀ Light mode':'☾ Dark mode';save()};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='spring-boot-progress-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());state={...state,...x};save();location.reload()}catch(err){alert('That backup file is not valid JSON.')}};
+$('resetBtn').onclick=()=>{if(confirm('Reset all playlist, prerequisite, extra-topic and project progress? Export a backup first if you want to keep it.')){state={done:{},extras:{},prereqs:{},projects:{},theme:state.theme};save();location.reload()}};
+init();
+</script>
+</body></html>
